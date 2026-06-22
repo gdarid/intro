@@ -7,6 +7,7 @@ import { ErrorBoundary } from "@/components/ErrorBoundary";
 import NotFound from "./pages/NotFound";
 import Hero1Page from "./pages/variants/Hero1Page";
 import AboutPage from "./pages/AboutPage";
+import { BASE_PATH } from "@/lib/base-path";
 
 const App = () => (
   <ErrorBoundary>
@@ -14,10 +15,10 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <BrowserRouter>
+        <BrowserRouter basename={BASE_PATH}>
           <Routes>
-            <Route path="/intro" element={<Hero1Page />} />
-            <Route path="/intro/about" element={<AboutPage />} />
+            <Route path="/" element={<Hero1Page />} />
+            <Route path="/about" element={<AboutPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
